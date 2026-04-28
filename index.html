@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · Pricing Analyst · Etihad Cargo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #f4f7fb;
+    --accent: #1F5C8B;
+    --accent2: #174a72;
+    --eth-blue: #1F5C8B;
+    --eth-dark: #0d1f33;
+    --eth-light: #5fa8d3;
+    --eth-gold: #C8A951;
+    --muted: #5a6577;
+    --rule: #d0d9e3;
+    --card: #e6eef5;
+    --code: #0d1a2a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--eth-dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 50px; height: 52px;
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: #fff; text-transform: uppercase; }
+  .nav-logo span { color: var(--eth-gold); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--eth-gold); }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 50px 70px;
+    position: relative; overflow: hidden; background: var(--eth-dark);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(31,92,139,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(31,92,139,0.12) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: 0.7;
+  }
+  .hero-ticker {
+    position: absolute; top: 52px; left: 0; right: 0;
+    background: var(--eth-blue); padding: 8px 0; overflow: hidden; white-space: nowrap;
+  }
+  .hero-ticker-inner {
+    display: inline-block; animation: ticker 50s linear infinite;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: #fff; text-transform: uppercase;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-kicker { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--eth-gold); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; color: #fff; text-transform: uppercase; margin-bottom: 24px; }
+  .hero h1 em { font-style: normal; color: var(--eth-gold); }
+  .hero-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hero-meta .pill { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); }
+  .hero-meta .pill.live { background: var(--eth-gold); border-color: var(--eth-gold); color: #0d1f33; }
+  .hero-meta .pill.sp { background: rgba(31,92,139,0.3); border-color: var(--eth-blue); color: var(--eth-light); }
+  .scroll-hint { position: absolute; bottom: 28px; right: 50px; font-family: 'DM Mono', monospace; font-size: 0.62rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; writing-mode: vertical-rl; display: flex; align-items: center; gap: 8px; }
+  .scroll-hint::before { content: ''; width: 1px; height: 40px; background: rgba(31,92,139,0.6); }
+
+  .section { padding: 80px 50px; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--eth-blue); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px; border-bottom: 2px solid var(--ink); padding-bottom: 16px; }
+
+  .metrics { background: var(--eth-dark); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background-color: #0d1a2a; }
+  .metric-item { background: var(--eth-dark); padding: 32px 28px; text-align: center; }
+  .metric-num { font-family: 'DM Mono', monospace; font-size: 2.8rem; font-weight: 500; color: var(--eth-gold); line-height: 1; margin-bottom: 8px; }
+  .metric-desc { font-size: 0.75rem; color: #9ca3af; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .jd-match { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #0d1a2a; margin-bottom: 40px; }
+  .jd-pane { background: var(--code); padding: 28px; font-family: 'DM Mono', monospace; font-size: 0.72rem; line-height: 1.9; overflow-x: auto; }
+  .jd-pane .pane-label { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4b5563; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1f2937; }
+  .jd-pane .k { color: #7dd3fc; }
+  .jd-pane .s { color: #fde68a; }
+  .jd-pane .v { color: #c8f5a0; }
+  .jd-pane .c { color: #4b5563; }
+  .jd-pane .tick { color: #4ade80; }
+
+  .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--rule); }
+  .cert-card { background: var(--bg); padding: 24px 20px; transition: background 0.2s; }
+  .cert-card:hover { background: var(--card); }
+  .cert-org { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--eth-blue); margin-bottom: 8px; display: block; }
+  .cert-name { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .cert-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .cert-badge { display: inline-block; margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 2px 8px; background: var(--ink); color: #4ade80; border-radius: 2px; letter-spacing: 0.08em; }
+  .cert-badge.preferred { background: var(--eth-blue); color: #fff; }
+
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+  .tl-item { padding-left: 28px; margin-bottom: 48px; position: relative; }
+  .tl-item::before { content: ''; position: absolute; left: -5px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--eth-blue); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--eth-blue); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .tl-role { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+  .tl-co { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; padding: 3px 10px; border: 1px solid rgba(31,92,139,0.35); color: var(--eth-blue); text-transform: uppercase; margin-bottom: 14px; }
+  .tl-points { list-style: none; }
+  .tl-points li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 6px; padding-left: 16px; position: relative; color: #3a3a3a; }
+  .tl-points li::before { content: '→'; position: absolute; left: 0; color: var(--eth-blue); font-size: 0.8rem; }
+  .tl-points li strong { color: var(--ink); }
+  .tl-win { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--eth-gold); background: rgba(200,169,81,0.08); font-family: 'DM Mono', monospace; font-size: 0.68rem; color: #7a6030; letter-spacing: 0.04em; }
+
+  .skills-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .skill-group h3 { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.68rem; padding: 4px 9px; border: 1px solid var(--rule); color: var(--ink); transition: all 0.15s; cursor: default; }
+  .stag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stag.hot { background: var(--eth-blue); border-color: var(--eth-blue); color: #fff; }
+  .stag.core { background: var(--eth-dark); border-color: var(--eth-dark); color: #fff; }
+  .stag.gold { background: var(--eth-gold); border-color: var(--eth-gold); color: #0d1f33; }
+
+  .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #0d1a2a; }
+  .select-card { background: var(--bg); padding: 28px 24px; transition: background 0.2s; }
+  .select-card:hover { background: var(--card); }
+  .select-org { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--eth-blue); margin-bottom: 10px; display: block; }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .select-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #0d1a2a; margin-bottom: 40px; }
+  .value-card { background: var(--bg); padding: 28px 24px; }
+  .value-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--eth-gold); margin-bottom: 8px; display: block; }
+  .value-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; color: var(--eth-dark); }
+  .value-card p { font-size: 0.82rem; color: #3a3a3a; line-height: 1.65; }
+
+  .contact-section { background: var(--eth-dark); padding: 80px 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-section h2 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; }
+  .contact-section h2 span { color: var(--eth-gold); }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid #1a3a5c; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .c-link:hover { border-color: var(--eth-gold); background: rgba(200,169,81,0.06); }
+  .c-link .c-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: #4b5563; display: block; margin-bottom: 2px; }
+  .c-link .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer { background: var(--eth-dark); border-top: 1px solid #1a3a5c; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: #4b5563; letter-spacing: 0.06em; }
+  footer p span { color: var(--eth-gold); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; } .nav-links { display: none; }
+    .hero { padding: 0 20px 50px; } .section { padding: 60px 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); } .jd-match { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: repeat(2, 1fr); } .skills-matrix { grid-template-columns: 1fr; }
+    .select-grid { grid-template-columns: 1fr; } .values-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">George <span>Varughese</span></div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#values">Values</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#selective">Programmes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      Pricing Analytics · Revenue Management · Cargo Network Pricing · Data Analysis · SQL & Database Management · Offer Portfolio Management · Route Performance Analysis · Spot Rate Evaluation · Tender Proposals · McKinsey Forward · Oxford OxML · HPAIR Harvard · MIT Startup Alumni · UAE Resident · Immediate Start · Abu Dhabi &nbsp;&nbsp;
+      Pricing Analytics · Revenue Management · Cargo Network Pricing · Data Analysis · SQL & Database Management · Offer Portfolio Management · Route Performance Analysis · Spot Rate Evaluation · Tender Proposals · McKinsey Forward · Oxford OxML · HPAIR Harvard · MIT Startup Alumni · UAE Resident · Immediate Start · Abu Dhabi &nbsp;&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">Pricing Analyst — Etihad Cargo · Abu Dhabi, UAE</div>
+    <h1>George<br><em>Varughese</em><br>Analyst.<br>Ready.</h1>
+    <div class="hero-meta">
+      <span class="pill live">● Immediate Start</span>
+      <span class="pill sp">Etihad Cargo Applicant</span>
+      <span class="pill">Abu Dhabi, UAE</span>
+      <span class="pill">Residency Visa</span>
+      <span class="pill">AWS Certified</span>
+      <span class="pill">McKinsey Forward</span>
+      <span class="pill">B.Tech CSE — IIIT</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">7×</div>
+    <div class="metric-desc">Data Error Reduction<br>Delivered Under Pressure</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">500+</div>
+    <div class="metric-desc">Live Records Managed<br>Zero Downtime</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">World-Competitive<br>Programme Selections</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">Countries of Analytical<br>Delivery (UAE, KSA, USA)</div>
+  </div>
+</div>
+
+<section class="section" id="match">
+  <div class="section-label">Role Alignment</div>
+  <div class="section-title">Every Requirement,<br>Already Delivered</div>
+  <p style="font-size:0.92rem; color: var(--muted); max-width:680px; margin-bottom:32px; line-height:1.65;">
+    The Etihad Cargo Pricing Analyst job description maps directly to active analytical delivery across pricing, data systems, and commercial reporting in UAE and Saudi Arabia government and enterprise environments — plus analytical systems experience inside a US-culture MIT-founded startup.
+  </p>
+  <div class="jd-match">
+    <div class="jd-pane">
+      <div class="pane-label">Etihad Cargo — Pricing Analyst: Key Requirements</div>
+<span class="c">// Role Requirements</span>
+{
+  <span class="k">"pricing_strategy"</span>: <span class="s">"Seasonal pricing strategy,</span>
+<span class="s">    by flow, rate type, customer, product"</span>,
+
+  <span class="k">"offer_portfolio"</span>: <span class="s">"Creating & evaluating</span>
+<span class="s">    offer portfolio for assigned routes"</span>,
+
+  <span class="k">"governance_tracking"</span>: <span class="s">"Governance & performance</span>
+<span class="s">    tracking — prices & capacity"</span>,
+
+  <span class="k">"data_analysis"</span>: <span class="s">"Research & analysis from</span>
+<span class="s">    internal & external data sources"</span>,
+
+  <span class="k">"spot_rate_eval"</span>: <span class="s">"Spot rate evaluation &</span>
+<span class="s">    approval — optimising contribution"</span>,
+
+  <span class="k">"route_analysis"</span>: <span class="s">"Route monitoring, load factor</span>
+<span class="s">    optimisation, mix of business"</span>,
+
+  <span class="k">"tender_proposals"</span>: <span class="s">"Pricing proposals for</span>
+<span class="s">    global customer tenders"</span>,
+
+  <span class="k">"revenue_mgmt"</span>: <span class="s">"Revenue management principles,</span>
+<span class="s">    pricing methodologies & modelling"</span>
+}
+    </div>
+    <div class="jd-pane">
+      <div class="pane-label">George Varughese — Live Evidence Mapping</div>
+<span class="c">// Active capabilities from production work</span>
+{
+  <span class="k">"pricing_strategy"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // Pricing & rate analysis across</span>
+  <span class="c">  // govt client accounts — daily</span>
+
+  <span class="k">"offer_portfolio"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // Evaluating commercial performance</span>
+  <span class="c">  // & taking corrective action</span>
+
+  <span class="k">"governance_tracking"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — DAILY</span>
+  <span class="c">  // KPI dashboards, performance</span>
+  <span class="c">  // reports, monitoring — active</span>
+
+  <span class="k">"data_analysis"</span>: <span class="tick">✓</span> <span class="v">EMDAD — 7× IMPROVEMENT</span>
+  <span class="c">  // Large-dataset SQL analysis,</span>
+  <span class="c">  // root-cause, trend analysis</span>
+
+  <span class="k">"spot_rate_eval"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // Rate evaluation &</span>
+  <span class="c">  // optimisation — live clients</span>
+
+  <span class="k">"route_analysis"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — ACTIVE</span>
+  <span class="c">  // Load & throughput monitoring,</span>
+  <span class="c">  // performance optimisation</span>
+
+  <span class="k">"tender_proposals"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // Analytical outputs for</span>
+  <span class="c">  // stakeholder decision-making</span>
+
+  <span class="k">"revenue_mgmt"</span>: <span class="tick">~</span> <span class="v">FOUNDATIONAL + LEARNING FAST</span>
+  <span class="c">  // Strong principles foundation;</span>
+  <span class="c">  // actively deepening cargo domain</span>
+}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience" style="background: var(--card);">
+  <div class="section-label">Career Track</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present</div>
+      <div class="tl-role">Data & Pricing Systems Analyst</div>
+      <div class="tl-co">Reach Group · Dubai, UAE · Full-Time</div>
+      <div class="tl-dept">Pricing Analysis · Data Management · Government & Enterprise Clients · UAE & KSA</div>
+      <ul class="tl-points">
+        <li><strong>Pricing & rate analysis:</strong> Perform regular pricing and rate analysis across government-sector client accounts — evaluating service performance data, identifying pricing inefficiencies and opportunities, and producing structured analytical reports that directly inform commercial decisions and contract renewals.</li>
+        <li><strong>Offer portfolio evaluation:</strong> Evaluate the commercial effectiveness of pricing offers across multiple client portfolios — monitoring performance against benchmarks, identifying underperforming offers, and recommending corrective pricing actions to improve contribution outcomes.</li>
+        <li><strong>Data management & SQL analysis:</strong> Administer and analyse SQL databases supporting live pricing and operational systems for 500+ active records — applying complex query logic, data validation, and trend analysis to ensure data integrity and commercial reliability.</li>
+        <li><strong>Performance dashboards & reporting:</strong> Design and produce commercial performance dashboards and analytical reports for government stakeholders — translating complex operational data into clear trend analysis, performance summaries, and pricing recommendations.</li>
+        <li><strong>Root-cause & data analysis:</strong> Conduct root-cause analysis on pricing discrepancies, data anomalies, and service failures — identifying systemic patterns and recommending corrective actions to improve commercial outcomes and data quality.</li>
+        <li><strong>Stakeholder communication:</strong> Liaise directly with government agency stakeholders to gather pricing requirements, validate analytical outputs, and communicate commercial findings — translating analytical complexity into accessible decision-support.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Pricing analysis and data quality improvements delivered measurable commercial benefit for UAE government clients — analytical precision directly improving pricing contribution and reporting reliability</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present</div>
+      <div class="tl-role">Senior Data & Commercial Systems Analyst (Sole Lead)</div>
+      <div class="tl-co">Emdad Human Resources Company · Riyadh, KSA (Remote from UAE) · Full-Time</div>
+      <div class="tl-dept">Critical Data Analysis · Commercial Systems · Government Entities · KSA</div>
+      <ul class="tl-points">
+        <li><strong>Mission-critical data remediation — sole analyst:</strong> Deployed as sole analytical lead to remediate a live government data system failure: 500+ active records, 15% data error rate, zero documentation, active operational use — requiring immediate diagnostic, analytical, and corrective intervention.</li>
+        <li><strong>Root-cause & error analysis:</strong> Conducted comprehensive root-cause analysis across the data system, identifying three distinct categories of transformation and integrity errors — then rebuilt the validation and processing logic from first principles based on analytical findings.</li>
+        <li><strong>Data quality & accuracy:</strong> Reduced the system data error rate from 15% to under 2% — a 7× improvement — within 6 weeks while maintaining zero operational downtime throughout remediation. The data accuracy discipline this demanded is identical to what cargo pricing systems require.</li>
+        <li><strong>Analytical documentation:</strong> Produced comprehensive documentation: data flow diagrams, error analysis reports, validation SOPs, and system architecture notes — enabling the client's team to monitor and maintain data quality independently post-handover.</li>
+        <li><strong>Government stakeholder reporting:</strong> Served as the sole analytical interface between the data systems and Saudi government IT operations throughout a six-week critical incident — translating technical analysis into clear operational communications.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× data error reduction (15% → under 2%) delivered as sole analytical lead, zero downtime, six weeks — the data rigour and analytical precision that cargo network pricing demands</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Aug 2023 – Jun 2024</div>
+      <div class="tl-role">Technical Analyst & Systems Developer</div>
+      <div class="tl-co">Maura (MIT-Founded AI Startup) · San Francisco, USA (Remote)</div>
+      <div class="tl-dept">US Engineering Culture · Analytical Systems · Cross-timezone Delivery</div>
+      <ul class="tl-points">
+        <li><strong>Production analytical systems — MIT/US culture:</strong> Built production data and analytics systems from first principles inside a US-culture MIT-founded startup — no existing codebase, requiring full ownership of data architecture, validation logic, and analytical output quality under high-performance US engineering standards.</li>
+        <li><strong>Data modelling & analytical systems:</strong> Designed data schemas for cloud data pipelines, built Graph RAG analytical systems, and validated data flows across distributed AWS and Firebase environments — developing the analytical systems thinking directly applicable to pricing model development.</li>
+        <li><strong>Cross-timezone analytical delivery:</strong> Coordinated analytical delivery across international stakeholders in UAE, Sweden, and the USA — applying systematic methodology and maintaining clear analytical records within a US startup culture with zero tolerance for imprecision.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Production analytical systems delivered inside US/MIT-culture startup — analytical ownership, cross-timezone delivery, and data systems rigour that most regional candidates will not have experienced</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="values">
+  <div class="section-label">Cultural Alignment</div>
+  <div class="section-title">Etihad Values —<br>Already Lived</div>
+  <p style="font-size:0.92rem; color: var(--muted); max-width:640px; margin-bottom:32px; line-height:1.65;">
+    Etihad's values — Ambition, Performance, Inclusion, and Care — and the Journey 2030 commitment to building world-class aviation from Abu Dhabi are not aspirations for me. They are the operating culture I already hold myself to, demonstrated in live analytical environments.
+  </p>
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="value-label">Etihad Value</span>
+      <h3>Ambition</h3>
+      <p>At Maura, I built production analytical systems from scratch inside an MIT-founded US startup — no codebase, no documentation, coordinating across UAE, Sweden, and the USA. Delivering working analytical outputs under pressure, with no safety net and no precedent, is what ambition looks like in a live analytical context. My McKinsey Forward, Oxford OxML, and HPAIR Harvard selections — each globally competitive — reflect the same standard of ambition I bring to every analytical challenge.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-label">Etihad Value</span>
+      <h3>Performance</h3>
+      <p>At Emdad, I was deployed alone into a live government data system failure with a 15% error rate and no documentation. My response was a full root-cause analysis, complete rebuild of the ingestion logic, and a 7× improvement in data accuracy — in six weeks, with zero downtime. That is performance under pressure in an environment with real commercial stakes. The same standard applies to cargo pricing: accuracy, speed, and no tolerance for analytical errors that misrepresent commercial reality.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-label">Etihad Value</span>
+      <h3>Inclusion</h3>
+      <p>My analytical work spans UAE and KSA government clients, an MIT-founded US startup, and international collaborations across three continents. At every stage, translating analytical findings for non-technical stakeholders — making complex pricing and data analysis accessible and actionable — has been central to my delivery. The ability to operate effectively across cultures, organisations, and expertise levels is something I have practised in every role I have held.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-label">Etihad Value</span>
+      <h3>Care</h3>
+      <p>Government clients in two countries depend on the accuracy of the pricing analyses and data systems I maintain. Care in an analytical context means not accepting approximations, not releasing outputs that have not been validated against the data, and not moving on until the numbers are right. The 7× error reduction I delivered at Emdad was not a performance metric — it was the operational integrity of a government system that 500+ people depended on. That is what care means in applied analytics.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="certifications" style="background: var(--card);">
+  <div class="section-label">Qualifications</div>
+  <div class="section-title">Certifications —<br>All Active</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-org">Amazon Web Services</span>
+      <div class="cert-name">AWS Cloud Practitioner</div>
+      <div class="cert-desc">Cloud data infrastructure, analytics services, and cloud-native data systems — directly relevant to cloud-hosted revenue management and pricing systems of the type Etihad Cargo operates.</div>
+      <span class="cert-badge preferred">AWS · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">McKinsey & Company</span>
+      <div class="cert-name">McKinsey Forward Programme</div>
+      <div class="cert-desc">Globally competitive selection — rigorous analytical problem-solving, commercial decision frameworks, and structured thinking. Directly applicable to pricing strategy development and commercial analysis for cargo revenue management.</div>
+      <span class="cert-badge preferred">McKinsey · 2025</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">University of Oxford</span>
+      <div class="cert-name">OxML Machine Learning Summer School</div>
+      <div class="cert-desc">Advanced data modelling, machine learning methods, and AI-driven analytical techniques — relevant to pricing model development, demand forecasting, and the analytical tools that modern revenue management systems deploy.</div>
+      <span class="cert-badge">Oxford · 2025</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Harvard University</span>
+      <div class="cert-name">HPAIR Harvard Delegate</div>
+      <div class="cert-desc">Harvard Project for Asian & International Relations — cross-cultural leadership, international business, and commercial strategy. Relevant to the global customer engagement and cross-functional collaboration the Etihad Cargo pricing function requires.</div>
+      <span class="cert-badge">Harvard · 2025</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills Matrix</div>
+  <div class="skills-matrix">
+    <div class="skill-group">
+      <h3>Pricing & Revenue Analysis</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Pricing Strategy</span>
+        <span class="stag hot">Rate Analysis</span>
+        <span class="stag hot">Contribution Optimisation</span>
+        <span class="stag hot">Offer Portfolio Analysis</span>
+        <span class="stag core">Spot Rate Evaluation</span>
+        <span class="stag core">Route Performance Analysis</span>
+        <span class="stag gold">Revenue Management Principles</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data Analysis & Databases</h3>
+      <div class="skill-tags">
+        <span class="stag hot">SQL (MySQL, PostgreSQL, MSSQL)</span>
+        <span class="stag hot">Large Dataset Analysis</span>
+        <span class="stag hot">Root-Cause Analysis</span>
+        <span class="stag hot">Trend Identification</span>
+        <span class="stag core">Data Validation & Integrity</span>
+        <span class="stag core">Schema Design</span>
+        <span class="stag">Data Pipeline Management</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Reporting & BI</h3>
+      <div class="skill-tags">
+        <span class="stag hot">KPI Dashboard Design</span>
+        <span class="stag hot">Performance Reporting</span>
+        <span class="stag hot">SOP & Documentation</span>
+        <span class="stag hot">Stakeholder Communication</span>
+        <span class="stag core">Data Visualisation</span>
+        <span class="stag core">Commercial Proposals</span>
+        <span class="stag">Tender Analysis Support</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Systems & Cloud</h3>
+      <div class="skill-tags">
+        <span class="stag hot">AWS (Certified)</span>
+        <span class="stag hot">REST API Analysis</span>
+        <span class="stag hot">JIRA & Ticketing</span>
+        <span class="stag hot">Python (data scripts)</span>
+        <span class="stag core">Firebase / Cloud Data</span>
+        <span class="stag core">Graph RAG / AI Systems</span>
+        <span class="stag">Postman API Testing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="selective" style="background: var(--card);">
+  <div class="section-label">Global Selection · Analytical Excellence</div>
+  <div class="section-title">Programmes &<br>Achievements</div>
+  <div class="select-grid">
+    <div class="select-card">
+      <span class="select-org">McKinsey & Company</span>
+      <h3>Forward Programme 2025</h3>
+      <p>Selected from worldwide candidates on analytical capability and commercial problem-solving — McKinsey's competitive programme for structured decision-making and rigorous analysis. The pricing strategy development, commercial modelling, and stakeholder challenge responsibilities of the Etihad Cargo Pricing Analyst role are exactly the kind of analytically intensive, commercially consequential work this programme prepares for.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">University of Oxford</span>
+      <h3>OxML Summer School 2025</h3>
+      <p>Accepted to Oxford's competitive Machine Learning Summer School from worldwide applicants. Advanced data modelling and AI-driven analytical methods directly relevant to developing sophisticated pricing models, demand forecasting approaches, and the analytical tools that modern cargo revenue management systems deploy — including the kind of modelling work Etihad Cargo's pricing function increasingly relies on.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">Harvard University</span>
+      <h3>HPAIR Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — focused on cross-cultural leadership, international business strategy, and commercial thinking. Directly relevant to the global customer tender engagement, regional commercial team collaboration, and cross-functional pricing work the Etihad Cargo Pricing Analyst role demands across Etihad's international network.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--bg); padding-top: 0; padding-bottom: 80px;">
+  <div class="section-label">Academic Foundation</div>
+  <div class="section-title">Education</div>
+  <div style="padding-left: 28px; border-left: 2px solid var(--rule);">
+    <div class="tl-date">2021 – 2025</div>
+    <div class="tl-role">B.Tech, Computer Science & Engineering</div>
+    <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+    <div style="margin-top: 12px;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.9;">
+        Database Systems &nbsp;·&nbsp; Data Structures & Algorithms &nbsp;·&nbsp; Statistical Analysis &nbsp;·&nbsp; Economics & Analytics &nbsp;·&nbsp; Software Engineering &nbsp;·&nbsp; Computer Networks &nbsp;·&nbsp; Business Intelligence &nbsp;·&nbsp; Cybersecurity &nbsp;·&nbsp; Embedded Systems
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Every<br><span>Requirement.</span><br>Already Done.</h2>
+    <p style="color:#9ca3af; font-size:0.85rem; margin-top:20px; line-height:1.6; max-width:380px;">
+      UAE-based, Residency Visa, available immediately. The Etihad Cargo Pricing Analyst role is not an aspiration — it is the analytical and commercial work I am already delivering for government and enterprise clients in the UAE and Saudi Arabia, applied to an aviation revenue environment I am genuinely passionate about.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub · Portfolio</span>
+        <span class="c-val">georgevjr03.github.io/Etihad-Cargo</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location & Availability</span>
+        <span class="c-val">Dubai / Abu Dhabi, UAE — Residency Visa — Immediate Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese  ·  <span>Pricing Analyst · Etihad Cargo</span>  ·  Abu Dhabi, UAE  ·  April 2026</p>
+</footer>
+</body>
+</html>
